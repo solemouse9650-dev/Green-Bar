@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Bar Apóstoles</title>
+
+<style>
+:root{
+    --neon:#00ff99;
+    --glass:rgba(0,0,0,.55);
+    --whatsapp:#25D366;
+    --ig1:#feda75;
+    --ig2:#d62976;
+    --ig3:#962fbf;
+    --ig4:#4f5bd5;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+    background:radial-gradient(circle at top,#0f1f17,#020202);
+    color:#fff;
+    line-height:1.6;
+}
+
+/* NAV */
+nav{
+    position:fixed;
+    top:0;width:100%;
+    padding:14px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--glass);
+    backdrop-filter:blur(14px);
+    z-index:1000;
+}
+.logo{
+    font-size:1.5rem;
+    font-weight:800;
+    color:var(--neon);
+    text-shadow:0 0 18px var(--neon);
+}
+.menu{
+    list-style:none;
+    display:flex;
+    gap:22px;
+}
+.menu a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:.95rem;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    padding:120px 20px 80px;
+    background:
+      linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.9)),
+      url("imagenes/greenbar-fondo.png") center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+.hero h1{
+    font-size:clamp(2.2rem,6vw,3.8rem);
+    color:var(--neon);
+    text-shadow:0 0 30px var(--neon);
+}
+.hero p{
+    margin-top:18px;
+    font-size:clamp(1rem,3vw,1.2rem);
+    opacity:.9;
+}
+
+/* SECCIONES */
+section{
+    padding:clamp(70px,10vw,110px) 20px;
+}
+section h2{
+    text-align:center;
+    font-size:clamp(1.8rem,5vw,2.6rem);
+    color:var(--neon);
+    margin-bottom:35px;
+}
+
+/* MENÚ */
+.menu-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    max-width:1100px;
+    margin:auto;
+    align-items:center;
+}
+.menu-tragos{
+    background:var(--glass);
+    backdrop-filter:blur(14px);
+    padding:28px;
+    border-radius:20px;
+}
+.menu-tragos h3{
+    color:var(--neon);
+    margin-bottom:14px;
+}
+.menu-tragos ul{list-style:none}
+.menu-tragos li{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px dashed rgba(255,255,255,.15);
+}
+.menu-img img{
+    width:100%;
+    border-radius:20px;
+    box-shadow:0 0 40px rgba(0,255,153,.25);
+}
+
+/* GALERÍA */
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+    max-width:1100px;
+    margin:auto;
+}
+.gallery-grid img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:18px;
+    transition:.4s;
+}
+.gallery-grid img:hover{
+    transform:scale(1.05);
+}
+
+/* UBICACIÓN */
+.location-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    max-width:1100px;
+    margin:auto;
+}
+.horarios{
+    background:var(--glass);
+    backdrop-filter:blur(14px);
+    padding:28px;
+    border-radius:20px;
+}
+.estado{font-weight:800;margin:12px 0}
+.abierto{color:#00ff99}
+.cerrado{color:#ff4d4d}
+.horarios ul{list-style:none;margin-bottom:15px}
+.location iframe{
+    width:100%;
+    height:320px;
+    border-radius:20px;
+    border:none;
+}
+
+/* REDES */
+.social-layout{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+.instagram-btn{
+    padding:16px 28px;
+    border-radius:40px;
+    background:linear-gradient(45deg,var(--ig1),var(--ig2),var(--ig3),var(--ig4));
+    color:#fff;
+    font-weight:700;
+    text-decoration:none;
+}
+.whatsapp-btn{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:16px 28px;
+    border-radius:40px;
+    background:var(--whatsapp);
+    color:#fff;
+    font-weight:700;
+    text-decoration:none;
+    box-shadow:0 0 25px rgba(37,211,102,.45);
+    transition:.3s;
+}
+.whatsapp-btn:hover{
+    transform:scale(1.05);
+}
+.whatsapp-btn svg{
+    width:22px;
+    height:22px;
+    fill:#fff;
+}
+
+/* FOOTER */
+footer{
+    padding:22px;
+    text-align:center;
+    background:#020202;
+    opacity:.7;
+}
+
+/* ANIMACIONES */
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s ease;
+}
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+    .menu-layout,
+    .location-layout{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+}
+@media(max-width:600px){
+    nav{flex-direction:column;gap:10px}
+    .menu{flex-wrap:wrap;justify-content:center}
+    .gallery-grid img{height:180px}
+}
+@media(max-width:380px){
+    .hero h1{font-size:2rem}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Green Bar</div>
+    <ul class="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#gallery">Galería</a></li>
+        <li><a href="#location">Ubicación</a></li>
+        <li><a href="#contact">Redes</a></li>
+    </ul>
+</nav>
+
+<section class="hero" id="inicio">
+    <div class="reveal">
+        <h1>Green Bar Apóstoles</h1>
+        <p>Música • Tragos • Noches únicas</p>
+    </div>
+</section>
+
+<section id="menu" class="reveal">
+    <h2>Menú de Tragos</h2>
+    <div class="menu-layout">
+        <div class="menu-tragos">
+            <h3>Clásicos</h3>
+            <ul>
+                <li><span>Fernet con Coca</span><span>$---</span></li>
+                <li><span>Gin Tonic</span><span>$---</span></li>
+                <li><span>Mojito</span><span>$---</span></li>
+                <li><span>Campari</span><span>$---</span></li>
+                <li><span>Vodka + Energy</span><span>$---</span></li>
+            </ul>
+        </div>
+        <div class="menu-img">
+            <img src="tragos.png">
+        </div>
+    </div>
+</section>
+
+<section id="gallery" class="reveal">
+    <h2>Galería</h2>
+    <div class="gallery-grid">
+        <img src="imagenes/bar1.jpg">
+        <img src="imagenes/trago1.jpg">
+        <img src="imagenes/fiesta.jpg">
+    </div>
+</section>
+
+<section id="location" class="reveal">
+    <h2>Ubicación y Horarios</h2>
+    <div class="location-layout">
+        <div class="horarios">
+            <div id="estadoBar" class="estado">⏳ Verificando...</div>
+            <ul>
+                <li>Jueves: 20:00 – 02:00</li>
+                <li>Viernes: 21:00 – 05:00</li>
+                <li>Sábado: 21:00 – 05:00</li>
+            </ul>
+            <p>📍 Lanusse 636, Apóstoles</p>
+        </div>
+        <iframe src="https://www.google.com/maps?q=Lanusse%20636%20Apostoles%20Misiones&output=embed"></iframe>
+    </div>
+</section>
+
+<section id="contact" class="reveal">
+    <h2>Redes Sociales</h2>
+    <div class="social-layout">
+        <a href="https://www.instagram.com/greenbarapostoles/" target="_blank" class="instagram-btn">Instagram</a>
+        <a href="https://wa.me/5493758511411" target="_blank" class="whatsapp-btn">
+            <svg viewBox="0 0 32 32"><path d="M16 2.9C8.9 2.9 3.2 8.6 3.2 15.7c0 2.8.7 5.3 2.1 7.6L3 29l5.9-2.1c2.2 1.2 4.6 1.8 7.1 1.8 7.1 0 12.8-5.7 12.8-12.8S23.1 2.9 16 2.9z"/></svg>
+            WhatsApp
+        </a>
+    </div>
+</section>
+
+<footer>© 2026 Green Bar Apóstoles</footer>
+
+<script>
+/* HORARIOS */
+const horarios={
+    jueves:{open:"20:00",close:"02:00"},
+    viernes:{open:"21:00",close:"05:00"},
+    sabado:{open:"21:00",close:"05:00"}
+};
+function timeToMinutes(t){
+    const [h,m]=t.split(":").map(Number);
+    return h*60+m;
+}
+function estaAbierto(){
+    const a=new Date();
+    const d=["domingo","lunes","martes","miercoles","jueves","viernes","sabado"];
+    const h=d[a.getDay()];
+    if(!horarios[h]) return false;
+    const now=a.getHours()*60+a.getMinutes();
+    const o=timeToMinutes(horarios[h].open);
+    const c=timeToMinutes(horarios[h].close);
+    return c<o ? now>=o||now<c : now>=o&&now<c;
+}
+function actualizarEstado(){
+    const e=document.getElementById("estadoBar");
+    if(estaAbierto()){
+        e.textContent="🟢 Abierto ahora";
+        e.className="estado abierto";
+    }else{
+        e.textContent="🔴 Cerrado ahora";
+        e.className="estado cerrado";
+    }
+}
+actualizarEstado();
+setInterval(actualizarEstado,60000);
+
+/* REVEAL */
+const reveals=document.querySelectorAll(".reveal");
+function revealOnScroll(){
+    const h=window.innerHeight;
+    reveals.forEach(el=>{
+        if(el.getBoundingClientRect().top<h-80){
+            el.classList.add("active");
+        }
+    });
+}
+window.addEventListener("scroll",revealOnScroll);
+revealOnScroll();
+</script>
+
+</body>
+</html>
